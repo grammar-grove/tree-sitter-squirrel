@@ -1,9 +1,8 @@
-; ~keep A declaration's name is its first (identifier) child.
+; ~keep Except for classes, a declaration's name is its first (identifier) child.
 
 ; Classes and inheritance
 (class_declaration
-  .
-  (identifier) @name) @definition.class
+  name: (identifier) @name) @definition.class
 
 (class_declaration
   base: (identifier) @name) @reference.class

@@ -27,3 +27,7 @@ function dim(lamp) { lamp.toggle(); }
 local shade = dim(Lamp);
 //    ^ definition.variable
 //            ^ reference.call
+
+class Outer.Inner {
+  //        ^ definition.class
+}

@@ -194,3 +194,65 @@ var = 1;
   (assignment_expression
     (identifier)
     (integer)))
+
+================================================================================
+Slots set on a call result
+================================================================================
+
+local a = Foo() { x = 1, ["y"] = 2 }
+bar()
+{
+  z = 3
+}
+if (ready()) { go(); }
+
+--------------------------------------------------------------------------------
+
+(script
+  (local_declaration
+    (identifier)
+    (call_expression
+      (identifier)
+      (table
+        (table_slots
+          (table_slot
+            (identifier)
+            (integer))
+          (table_slot
+            (string
+              (string_content))
+            (integer))))))
+  (call_expression
+    (identifier)
+    (table
+      (table_slots
+        (table_slot
+          (identifier)
+          (integer)))))
+  (if_statement
+    (parenthesized_expression
+      (call_expression
+        (identifier)))
+    (block
+      (call_expression
+        (identifier)))))
+
+================================================================================
+Index on a table literal
+================================================================================
+
+local v = {a = 1}["a"];
+
+--------------------------------------------------------------------------------
+
+(script
+  (local_declaration
+    (identifier)
+    (index_expression
+      (table
+        (table_slots
+          (table_slot
+            (identifier)
+            (integer))))
+      (string
+        (string_content)))))

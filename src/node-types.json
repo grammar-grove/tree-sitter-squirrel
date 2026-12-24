@@ -235,6 +235,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "table",
           "named": true
         }
@@ -279,6 +283,10 @@
           },
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -330,6 +338,10 @@
             "named": true
           },
           {
+            "type": "index_expression",
+            "named": true
+          },
+          {
             "type": "table",
             "named": true
           }
@@ -350,6 +362,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -484,6 +500,10 @@
             "named": true
           },
           {
+            "type": "index_expression",
+            "named": true
+          },
+          {
             "type": "table",
             "named": true
           }
@@ -604,6 +624,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "table",
           "named": true
         }
@@ -636,6 +660,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "table",
           "named": true
         }
@@ -656,6 +684,20 @@
           },
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          }
+        ]
+      },
+      "initializer": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "table",
             "named": true
           }
         ]
@@ -889,11 +931,21 @@
             "named": true
           }
         ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "attribute_declaration",
@@ -962,6 +1014,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -1154,6 +1210,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -1509,6 +1569,10 @@
           },
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -1889,7 +1953,23 @@
         "required": true,
         "types": [
           {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "deref_expression",
+            "named": true
+          },
+          {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "table",
             "named": true
           }
         ]
@@ -1918,6 +1998,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -1957,6 +2041,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -2047,6 +2135,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "local_declaration",
           "named": true
         },
@@ -2110,6 +2202,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "table",
           "named": true
         }
@@ -2152,6 +2248,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "table",
           "named": true
         }
@@ -2191,6 +2291,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -2418,6 +2522,10 @@
           "named": true
         },
         {
+          "type": "index_expression",
+          "named": true
+        },
+        {
           "type": "local_declaration",
           "named": true
         },
@@ -2500,6 +2608,10 @@
             "named": true
           },
           {
+            "type": "index_expression",
+            "named": true
+          },
+          {
             "type": "table",
             "named": true
           }
@@ -2532,6 +2644,10 @@
             "named": true
           },
           {
+            "type": "index_expression",
+            "named": true
+          },
+          {
             "type": "table",
             "named": true
           }
@@ -2557,6 +2673,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -2678,6 +2798,10 @@
             "named": true
           },
           {
+            "type": "index_expression",
+            "named": true
+          },
+          {
             "type": "table",
             "named": true
           }
@@ -2773,6 +2897,10 @@
           },
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -2888,6 +3016,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {

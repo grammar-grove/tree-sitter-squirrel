@@ -109,13 +109,28 @@ module.exports = grammar({
     // A table literal cannot start a statement, where `{` opens a block, so it is a value beside `expression`.
     _value: ($) => choice($.expression, $._table_value),
     _table_value: ($) =>
-      choice($.table, alias($._table_deref, $.deref_expression), alias($._table_call, $.call_expression)),
-    _table_deref: ($) => prec(PREC.MEMBER, seq($._table_value, ".", $.identifier)),
-    _table_call: ($) =>
-      prec(
-        PREC.CALL,
-        seq(field("function", alias($._table_deref, $.deref_expression)), "(", optional($.call_args), ")"),
+      choice(
+        $.table,
+        alias($._table_deref, $.deref_expression),
+        alias($._table_index, $.index_expression),
+        alias($._table_call, $.call_expression),
       ),
+    _table_deref: ($) => prec(PREC.MEMBER, seq($._table_value, ".", $.identifier)),
+    _table_index: ($) =>
+      prec.left(PREC.MEMBER, seq(field("object", $._table_value), "[", field("index", $.expression), "]")),
+    _table_call: ($) =>
+      prec.right(
+        PREC.CALL,
+        seq(
+          field(
+            "function",
+            choice(alias($._table_deref, $.deref_expression), alias($._table_index, $.index_expression)),
+          ),
+          $._call_tail,
+        ),
+      ),
+    // the compiler reads a `{` after a call as slots to set on the result, even across lines
+    _call_tail: ($) => prec.right(seq("(", optional($.call_args), ")", optional(field("initializer", $.table)))),
 
     block: ($) => seq("{", repeat($._statement), "}"),
 
@@ -193,14 +208,16 @@ module.exports = grammar({
     parameters: ($) => seq(commaSep1($.parameter), optional(",")),
     parameter: ($) => choice(seq($.identifier, optional(seq("=", $._value))), "..."),
 
-    class_declaration: ($) =>
-      seq(
-        "class",
-        optional("::"),
-        $.identifier,
-        repeat(choice(seq(".", $.identifier), seq("[", $.expression, "]"))),
-        $._class_tail,
+    class_declaration: ($) => seq("class", optional("::"), $._class_name, $._class_tail),
+    // the last identifier of `a.b.C` is the class's name
+    _class_name: ($) =>
+      choice(
+        field("name", $.identifier),
+        seq($._class_path, ".", field("name", $.identifier)),
+        seq($._class_path, "[", $.expression, "]"),
       ),
+    _class_path: ($) =>
+      choice($.identifier, seq($._class_path, ".", $.identifier), seq($._class_path, "[", $.expression, "]")),
     class_expression: ($) => seq("class", $._class_tail),
     _class_tail: ($) =>
       seq(
@@ -391,7 +408,7 @@ module.exports = grammar({
       prec.left(PREC.MEMBER, seq(field("object", $.expression), "[", field("index", $.expression), "]")),
 
     call_expression: ($) =>
-      prec.left(PREC.CALL, seq(choice(field("function", $.expression), "rawcall"), "(", optional($.call_args), ")")),
+      prec.right(PREC.CALL, seq(choice(field("function", $.expression), "rawcall"), $._call_tail)),
 
     call_args: ($) => repeat1(seq($._value, optional(","))),
     anonymous_function: ($) => seq("function", optional($.bound_environment), $._function_tail),
