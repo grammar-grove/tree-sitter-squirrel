@@ -249,9 +249,11 @@ module.exports = grammar({
       seq(
         optional($.attribute_declaration),
         choice(
-          seq(optional("static"), $.identifier, "=", choice($.expression, $.table), optional(";")),
+          seq(
+            optional("static"),
+            choice(seq($.identifier, "=", choice($.expression, $.table), optional(";")), $.function_declaration),
+          ),
           seq("[", $.expression, "]", "=", $.expression, optional(";")),
-          $.function_declaration,
           seq("constructor", "(", optional($.parameters), ")", $._statement),
         ),
       ),

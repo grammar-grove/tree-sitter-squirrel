@@ -45,3 +45,35 @@ class ::Foo {
         (block
           (return
             (integer)))))))
+
+================================================================================
+Static methods
+================================================================================
+
+class Pool {
+  static size = 0;
+  static function reset() { size = 0; }
+  function take() { return 1; }
+}
+
+--------------------------------------------------------------------------------
+
+(script
+  (class_declaration
+    (identifier)
+    (member_declaration
+      (identifier)
+      (integer))
+    (member_declaration
+      (function_declaration
+        (identifier)
+        (block
+          (assignment_expression
+            (identifier)
+            (integer)))))
+    (member_declaration
+      (function_declaration
+        (identifier)
+        (block
+          (return
+            (integer)))))))
