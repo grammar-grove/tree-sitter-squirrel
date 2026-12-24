@@ -14,3 +14,24 @@ local x = 1e6 + 1.5e-3 + 2E+2;
         (float)
         (float))
       (float))))
+
+================================================================================
+Character and string escapes
+================================================================================
+
+x = ['#' '\'' "\x41\U0001F600 // text" @"a ""b"""];
+
+--------------------------------------------------------------------------------
+
+(script
+  (assignment_expression
+    (identifier)
+    (array
+      (char)
+      (char
+        (escape_sequence))
+      (string
+        (escape_sequence)
+        (escape_sequence)
+        (string_content))
+      (verbatim_string))))

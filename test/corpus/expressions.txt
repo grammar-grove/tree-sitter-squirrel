@@ -1,0 +1,196 @@
+================================================================================
+Minus after a name is subtraction
+================================================================================
+
+x = a -1;
+y = -a.b;
+
+--------------------------------------------------------------------------------
+
+(script
+  (assignment_expression
+    (identifier)
+    (binary_expression
+      (identifier)
+      (integer)))
+  (assignment_expression
+    (identifier)
+    (unary_expression
+      (deref_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Operator precedence of prefix keywords and in
+================================================================================
+
+y = clone a + b;
+z = resume t == null;
+w = k in t == false;
+v = a + b + c;
+
+--------------------------------------------------------------------------------
+
+(script
+  (assignment_expression
+    (identifier)
+    (binary_expression
+      (clone_expression
+        (identifier))
+      (identifier)))
+  (assignment_expression
+    (identifier)
+    (binary_expression
+      (resume_expression
+        (identifier))
+      (null)))
+  (assignment_expression
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (identifier))
+      (bool)))
+  (assignment_expression
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (identifier))
+      (identifier))))
+
+================================================================================
+Increment starting a line is prefix
+================================================================================
+
+a
+++b
+c++
+
+--------------------------------------------------------------------------------
+
+(script
+  (identifier)
+  (unary_expression
+    (identifier))
+  (unary_expression
+    (identifier)))
+
+================================================================================
+Return and yield take a value from their own line only
+================================================================================
+
+return
+foo()
+return /* kept */ x
+yield
+bar
+
+--------------------------------------------------------------------------------
+
+(script
+  (return)
+  (call_expression
+    (identifier))
+  (return
+    (comment)
+    (identifier))
+  (yield)
+  (identifier))
+
+================================================================================
+Optional commas between arguments and elements
+================================================================================
+
+f("a" function (v) {});
+x = [1 2, 3];
+
+--------------------------------------------------------------------------------
+
+(script
+  (call_expression
+    (identifier)
+    (call_args
+      (string
+        (string_content))
+      (anonymous_function
+        (parameters
+          (parameter
+            (identifier)))
+        (block))))
+  (assignment_expression
+    (identifier)
+    (array
+      (integer)
+      (integer)
+      (integer))))
+
+================================================================================
+Comma expressions
+================================================================================
+
+list.Clear(),
+i = 0, j = 0;
+for (i = 0, j = 0; i < 2; i++, j--) {}
+
+--------------------------------------------------------------------------------
+
+(script
+  (call_expression
+    (deref_expression
+      (identifier)
+      (identifier)))
+  (assignment_expression
+    (identifier)
+    (integer))
+  (assignment_expression
+    (identifier)
+    (integer))
+  (for_statement
+    (assignment_expression
+      (identifier)
+      (integer))
+    (assignment_expression
+      (identifier)
+      (integer))
+    (binary_expression
+      (identifier)
+      (integer))
+    (unary_expression
+      (identifier))
+    (unary_expression
+      (identifier))
+    (block)))
+
+================================================================================
+Method called on a table literal
+================================================================================
+
+local n = {a = 1}.len();
+
+--------------------------------------------------------------------------------
+
+(script
+  (local_declaration
+    (identifier)
+    (call_expression
+      (deref_expression
+        (table
+          (table_slots
+            (table_slot
+              (identifier)
+              (integer))))
+        (identifier)))))
+
+================================================================================
+var is an ordinary name
+================================================================================
+
+var = 1;
+
+--------------------------------------------------------------------------------
+
+(script
+  (assignment_expression
+    (identifier)
+    (integer)))

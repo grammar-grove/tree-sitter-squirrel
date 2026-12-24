@@ -1,5 +1,4 @@
-; ~keep This grammar has no fields: a declaration's name is its first (identifier) child, and
-; ~keep a class's second one is the base class after `extends`.
+; ~keep A declaration's name is its first (identifier) child.
 
 ; Classes and inheritance
 (class_declaration
@@ -7,10 +6,7 @@
   (identifier) @name) @definition.class
 
 (class_declaration
-  .
-  (identifier)
-  .
-  (identifier) @name) @reference.class
+  base: (identifier) @name) @reference.class
 
 ; Methods, constructors and fields of a class
 (member_declaration

@@ -11,6 +11,8 @@
   (block)
   (table)
   (anonymous_function)
+  (class_expression)
+  (lambda_expression)
   (parenthesized_expression)
 
   (if_statement)
@@ -59,9 +61,9 @@
 (class_declaration
   . (identifier) @local.definition)
 
-(var_statement
-  "var" . (identifier) @local.definition)
-
 (local_declaration
   (identifier) @local.definition
   . "=")
+
+(parameter
+  . (identifier) @local.definition)

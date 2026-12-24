@@ -16,6 +16,15 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Known limitations
+
+- Preprocessor directives such as Electric Imp Builder's `@include` and `@{...}` are not Squirrel and do not parse.
+- Statement separators are not checked: `a b` parses as two statements although the compiler wants a newline or `;`.
+- The initializer block after a call, `Foo() { x = 1 }`, parses as a call followed by a block. Accepting it would
+  swallow real blocks that follow a call.
+- A table literal can be followed by `.name` and `.name()` only, not by `[...]`; wrap it in parentheses otherwise.
+- Code navigation tags `class a.B` under `a`: the grammar does not single out the last name of a dotted class.
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:

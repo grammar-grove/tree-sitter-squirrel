@@ -8,7 +8,6 @@
   "extends"
   "rawcall"
   "resume"
-  "var"
 ] @keyword
 
 [
@@ -113,8 +112,13 @@
  (#lua-match? @type "^[A-Z]"))
 
 (class_declaration
-  (identifier) @type
-  "extends"? . (identifier)? @type)
+  (identifier) @type)
+
+(class_declaration
+  base: (identifier) @type)
+
+(class_expression
+  base: (identifier) @type)
 
 (enum_declaration
   (identifier) @type)
@@ -203,6 +207,12 @@
 
 (member_declaration
   "constructor" @constructor)
+
+(table_slot
+  "constructor" @constructor)
+
+(free_variables
+  (identifier) @variable)
 
 ; Constants
 

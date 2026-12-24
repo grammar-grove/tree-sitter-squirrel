@@ -1,5 +1,6 @@
 [
   (class_declaration)
+  (class_expression)
   (function_declaration)
   (enum_declaration)
 

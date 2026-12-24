@@ -77,3 +77,89 @@ class Pool {
         (block
           (return
             (integer)))))))
+
+================================================================================
+Class expression
+================================================================================
+
+Fixture = class {
+  x = null
+}
+local k = class extends a.Base { function f() {}; }
+
+--------------------------------------------------------------------------------
+
+(script
+  (assignment_expression
+    (identifier)
+    (class_expression
+      (member_declaration
+        (identifier)
+        (null))))
+  (local_declaration
+    (identifier)
+    (class_expression
+      (deref_expression
+        (identifier)
+        (identifier))
+      (member_declaration
+        (function_declaration
+          (identifier)
+          (block))))))
+
+================================================================================
+Free variables and bound environment
+================================================================================
+
+f <- function () : (name) {}
+g <- function [env] () {}
+function h[this](a = 1 + 2) {}
+
+--------------------------------------------------------------------------------
+
+(script
+  (update_expression
+    (identifier)
+    (anonymous_function
+      (free_variables
+        (identifier))
+      (block)))
+  (update_expression
+    (identifier)
+    (anonymous_function
+      (bound_environment
+        (identifier))
+      (block)))
+  (function_declaration
+    (identifier)
+    (bound_environment
+      (identifier))
+    (parameters
+      (parameter
+        (identifier)
+        (binary_expression
+          (integer)
+          (integer))))
+    (block)))
+
+================================================================================
+Negative constants and enums without commas
+================================================================================
+
+const LOW = -1
+enum E { A = -2 B, C }
+
+--------------------------------------------------------------------------------
+
+(script
+  (const_declaration
+    (identifier)
+    (const_value
+      (integer)))
+  (enum_declaration
+    (identifier)
+    (identifier)
+    (const_value
+      (integer))
+    (identifier)
+    (identifier)))
