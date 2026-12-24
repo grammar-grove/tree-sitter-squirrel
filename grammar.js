@@ -627,8 +627,9 @@ module.exports = grammar({
       token(
         choice(
           seq('#', /.*/),
-          seq('//', /(\\(.|\r?\n)|[^\\\n])*/),
-          seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/'),
+          seq('//', /[^\n]*/),
+          // Block comments do not nest: the body is any run without `*/`.
+          seq('/*', /([^*]|\*+[^*\/])*\*+\//),
         ),
       ),
   },
