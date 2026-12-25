@@ -315,3 +315,7 @@
 
 ((comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
+
+; Electric Imp Builder
+(preprocessor_directive) @keyword.directive
+(builder_expression) @keyword.directive

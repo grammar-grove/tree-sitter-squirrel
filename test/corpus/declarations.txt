@@ -163,3 +163,45 @@ enum E { A = -2 B, C }
       (integer))
     (identifier)
     (identifier)))
+
+================================================================================
+Throw with a comma expression
+================================================================================
+
+throw a, b
+
+--------------------------------------------------------------------------------
+
+(script
+  (throw_statement
+    (identifier)
+    (identifier)))
+
+================================================================================
+Electric Imp Builder directives and inline expressions
+================================================================================
+
+@include once "lib.nut"
+@if (DEBUG)
+local name = @{SSID};
+@else
+local f = @(x) x;
+@endif
+
+--------------------------------------------------------------------------------
+
+(script
+  (preprocessor_directive)
+  (preprocessor_directive)
+  (local_declaration
+    (identifier)
+    (builder_expression))
+  (preprocessor_directive)
+  (local_declaration
+    (identifier)
+    (lambda_expression
+      (parameters
+        (parameter
+          (identifier)))
+      (identifier)))
+  (preprocessor_directive))

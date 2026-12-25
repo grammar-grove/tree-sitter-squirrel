@@ -62,7 +62,7 @@ module.exports = grammar({
 
   externals: ($) => [$.verbatim_string, $._value_on_same_line, $._postfix_on_same_line, $._error_sentinel],
 
-  extras: ($) => [$.comment, /\s/],
+  extras: ($) => [$.comment, $.preprocessor_directive, /\s/],
 
   inline: ($) => [$.expression_statement, $._statements, $._statement, $._comma_expression, $._value],
 
@@ -245,7 +245,7 @@ module.exports = grammar({
     try_statement: ($) => seq("try", $._statement, $.catch_statement),
     catch_statement: ($) => seq("catch", "(", $.identifier, ")", $._statement),
 
-    throw_statement: ($) => prec.right(seq("throw", $._value, optional(";"))),
+    throw_statement: ($) => prec.right(seq("throw", $._value, repeat(seq(",", $._value)), optional(";"))),
 
     const_declaration: ($) => prec.right(seq("const", $.identifier, "=", $.const_value, optional(";"))),
     const_value: ($) =>
@@ -310,6 +310,7 @@ module.exports = grammar({
           $.null,
           $.identifier,
           $.global_variable,
+          $.builder_expression,
         ),
       ),
 
@@ -422,6 +423,18 @@ module.exports = grammar({
 
     identifier: (_) => /[a-zA-Z_][a-zA-Z0-9_]*/,
     global_variable: ($) => seq("::", $.identifier),
+
+    // Electric Imp Builder's inline expression, expanded before the Squirrel compiler sees the file.
+    builder_expression: (_) => token(seq("@{", /([^}"'\n]|"[^"\n]*"|'[^'\n]*')*/, "}")),
+
+    // A Builder directive takes a whole line. `@(` stays a lambda.
+    preprocessor_directive: (_) =>
+      token(
+        seq(
+          /@(include|set|macro|endmacro|if|elseif|else|endif|while|endwhile|repeat|endrepeat|end|error|warning)/,
+          optional(/[ \t(][^\n]*/),
+        ),
+      ),
 
     integer: (_) => token(choice(/0/, /[1-9][0-9]*/, /0[xX][0-9A-Fa-f]+/, /0[0-7]+/)),
 

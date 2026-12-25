@@ -18,9 +18,10 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- Preprocessor directives such as Electric Imp Builder's `@include` and `@{...}` are not Squirrel and do not parse.
-- Source the compiler rejects for a missing newline or `;` between statements, such as `a b`, parses as two
-  statements.
+- The compiler rejects two statements with no newline or `;` between them, such as `a b`; the grammar parses them as two
+  statements. Valid files get the same tree either way, and reporting the error would reject input that parses today.
+- Electric Imp Builder directives are read one line at a time: their conditions and macro arguments are not parsed,
+  and both branches of `@if` are parsed as code.
 
 ## Develop
 

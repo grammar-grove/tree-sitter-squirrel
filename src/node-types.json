@@ -50,6 +50,10 @@
         "named": true
       },
       {
+        "type": "builder_expression",
+        "named": true
+      },
+      {
         "type": "call_expression",
         "named": true
       },
@@ -2660,7 +2664,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -3210,6 +3214,10 @@
     "named": false
   },
   {
+    "type": "builder_expression",
+    "named": true
+  },
+  {
     "type": "case",
     "named": false
   },
@@ -3317,6 +3325,11 @@
   {
     "type": "null",
     "named": true
+  },
+  {
+    "type": "preprocessor_directive",
+    "named": true,
+    "extra": true
   },
   {
     "type": "rawcall",
