@@ -205,3 +205,17 @@ local f = @(x) x;
           (identifier)))
       (identifier)))
   (preprocessor_directive))
+
+================================================================================
+Electric Imp Builder expression as a constant
+================================================================================
+
+const X = @{Y};
+
+--------------------------------------------------------------------------------
+
+(script
+  (const_declaration
+    (identifier)
+    (const_value
+      (builder_expression))))

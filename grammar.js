@@ -249,7 +249,14 @@ module.exports = grammar({
 
     const_declaration: ($) => prec.right(seq("const", $.identifier, "=", $.const_value, optional(";"))),
     const_value: ($) =>
-      choice(seq(optional("-"), choice($.integer, $.float)), $.string, $.verbatim_string, $.char, $.bool),
+      choice(
+        seq(optional("-"), choice($.integer, $.float)),
+        $.string,
+        $.verbatim_string,
+        $.char,
+        $.bool,
+        $.builder_expression,
+      ),
 
     enum_declaration: ($) =>
       prec.right(

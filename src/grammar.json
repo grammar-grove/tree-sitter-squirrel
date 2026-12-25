@@ -1829,6 +1829,10 @@
         {
           "type": "SYMBOL",
           "name": "bool"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "builder_expression"
         }
       ]
     },

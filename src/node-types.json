@@ -1063,6 +1063,10 @@
           "named": true
         },
         {
+          "type": "builder_expression",
+          "named": true
+        },
+        {
           "type": "char",
           "named": true
         },
